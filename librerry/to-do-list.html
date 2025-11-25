@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library CRUD Project - To-Do List</title>
+    <style>
+        @media print {
+            .no-print { display: none; }
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        h1 {
+            color: #2563eb;
+            border-bottom: 4px solid #2563eb;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #1e40af;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        h3 {
+            color: #374151;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2563eb;
+        }
+        
+        .completed {
+            background: #d1fae5;
+            border-left-color: #10b981;
+        }
+        
+        .todo {
+            background: #fff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .priority-high {
+            border-left: 5px solid #ef4444;
+        }
+        
+        .priority-medium {
+            border-left: 5px solid #f59e0b;
+        }
+        
+        .checkbox {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #2563eb;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        ul li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        ul li:before {
+            content: "□";
+            position: absolute;
+            left: 0;
+            font-size: 20px;
+            color: #2563eb;
+        }
+        
+        .time-estimate {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        .file-name {
+            background: #f3f4f6;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #dc2626;
+        }
+        
+        .print-btn {
+            background: #2563eb;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        
+        .print-btn:hover {
+            background: #1e40af;
+        }
+        
+        .summary-box {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .summary-box h2 {
+            color: white;
+            margin-top: 0;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+    
+    <h1>📚 Library Management System - CRUD Project</h1>
+    <p><strong>Student Project To-Do List</strong></p>
+    <p><em>Date: November 2024 | Estimated Time: 6-8 hours</em></p>
+    
+    <div class="summary-box">
+        <h2>📊 Project Summary</h2>
+        <div class="grid">
+            <div class="stat">
+                <div class="stat-number">✅ 3</div>
+                <div class="stat-label">Files Completed</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">🔨 15-18</div>
+                <div class="stat-label">Files to Build</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">⏰ 6-8</div>
+                <div class="stat-label">Hours Total</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">🎓 A+</div>
+                <div class="stat-label">Expected Grade</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section completed">
+        <h2>✅ Already Completed</h2>
+        <ul>
+            <li><span class="file-name">index.php</span> - Beautiful homepage with statistics</li>
+            <li><span class="file-name">style.css</span> - Professional CSS styling</li>
+            <li><span class="file-name">connect.php</span> - Database connection</li>
+            <li><span class="file-name">library.sql</span> - Complete database schema</li>
+        </ul>
+    </div>
+    
+    <h2>🎯 What to Build Tomorrow</h2>
+    
+    <div class="todo priority-high">
+        <h3>1️⃣ Admin Login System <span class="time-estimate">45 minutes</span></h3>
+        <p><strong>Priority: HIGH ⭐⭐⭐</strong></p>
+        <p><strong>Purpose:</strong> Allow admin to login and access the admin panel</p>
+        <h4>Files to Create:</h4>
+        <ul>
+            <li><span class="file-name">login.php</span> - Login form (username + password)</li>
+            <li><span class="file-name">session.php</span> - Session checker (include in all admin pages)</li>
+            <li><span class="file-name">logout.php</span> - Destroy session and redirect</li>
+        </ul>
+        <h4>Features:</h4>
+        <ul>
+            <li>Login form with username and password fields</li>
+            <li>Check credentials against <span class="file-name">librarians</span> table</li>
+            <li>Create session on successful login</li>
+            <li>Show error message on wrong credentials</li>
+            <li>Redirect to dashboard after login</li>
+        </ul>
+        <p><strong>Test Login:</strong> Username: <code>admin</code> | Password: <code>admin123</code></p>
+    </div>
+    
+    <div class="todo priority-high">
+        <h3>2️⃣ Admin Dashboard <span class="time-estimate">30 minutes</span></h3>
+        <p><strong>Priority: HIGH ⭐⭐⭐</strong></p>
+        <p><strong>Purpose:</strong> Main control panel after admin login</p>
+        <h4>Files to Create:</h4>
+        <ul>
+            <li><span class="file-name">admin/dashboard.php</span> - Main dashboard page</li>
+        </ul>
+        <h4>Features:</h4>
+        <ul>
+            <li>Show statistics: Total Books, Available Books, Total Members, Active Loans</li>
+            <li>Quick action buttons (Add Book, Add Member, Issue Book)</li>
+            <li>Navigation menu to all admin pages</li>
+            <li>Logout button</li>
+        </ul>
+    </div>
+    
+    <div class="todo priority-high">
+        <h3>3️⃣ Books CRUD <span class="time-estimate">2-3 hours</span></h3>
+        <p><strong>Priority: HIGH ⭐⭐⭐ (MOST IMPORTANT!)</strong></p>
+        <p><strong>Purpose:</strong> Complete CRUD for managing books</p>
+        <h4>Files to Create:</h4>
+        <ul>
+            <li><span class="file-name">admin/books.php</span> - View all books in table</li>
+            <li><span class="file-name">admin/add-book.php</span> - Form to add new book</li>
+            <li><span class="file-name">admin/edit-book.php</span> - Form to edit book (get ID from URL)</li>
+            <li><span class="file-name">admin/delete-book.php</span> - Delete book handler</li>
+        </ul>
+        <h4>Books Table View (books.php):</h4>
+        <ul>
+            <li>Show all books in HTML table</li>
+            <li>Columns: ID, Title, Author, ISBN, Category, Quantity, Available, Actions</li>
+            <li>Actions: Edit button, Delete button</li>
+            <li>Add "Add New Book" button at top</li>
+            <li>Optional: Search bar to filter books</li>
+        </ul>
+        <h4>Add Book Form (add-book.php):</h4>
+        <ul>
+            <li>Fields: ISBN, Title, Author, Publisher, Publication Year, Category (dropdown), Quantity, Shelf Location</li>
+            <li>Submit button saves to database</li>
+            <li>Redirect to books.php after success</li>
+            <li>Show success/error message</li>
+        </ul>
+        <h4>Edit Book Form (edit-book.php?id=X):</h4>
+        <ul>
+            <li>Same form as add-book but pre-filled with existing data</li>
+            <li>Update record in database</li>
+            <li>Redirect back to books.php</li>
+        </ul>
+        <h4>Delete Book (delete-book.php?id=X):</h4>
+        <ul>
+            <li>Delete record from database</li>
+            <li>Optional: Add JavaScript confirmation "Are you sure?"</li>
+            <li>Redirect back to books.php</li>
+        </ul>
+    </div>
+    
+    <div class="todo priority-medium">
+        <h3>4️⃣ Categories CRUD <span class="time-estimate">1 hour</span></h3>
+        <p><strong>Priority: MEDIUM ⭐⭐</strong></p>
+        <p><strong>Purpose:</strong> Manage book categories</p>
+        <h4>Files to Create:</h4>
+        <ul>
+            <li><span class="file-name">admin/categories.php</span> - View all categories</li>
+            <li><span class="file-name">admin/add-category.php</span> - Add category form</li>
+            <li><span class="file-name">admin/edit-category.php</span> - Edit category</li>
+            <li><span class="file-name">admin/delete-category.php</span> - Delete category</li>
+        </ul>
+        <h4>Features:</h4>
+        <ul>
+            <li>Simple form: Category Name, Description</li>
+            <li>Same CRUD pattern as Books (just simpler)</li>
+            <li>Copy books.php code and modify table name to "categories"</li>
+        </ul>
+    </div>
+    
+    <div class="todo priority-medium">
+        <h3>5️⃣ Members CRUD <span class="time-estimate">1 hour</span></h3>
+        <p><strong>Priority: MEDIUM ⭐⭐</strong></p>
+        <p><strong>Purpose:</strong> Manage library members</p>
+        <h4>Files to Create:</h4>
+        <ul>
+            <li><span class="file-name">admin/members.php</span> - View all members</li>
+            <li><span class="file-name">admin/add-member.php</span> - Add member form</li>
+            <li><span class="file-name">admin/edit-member.php</span> - Edit member</li>
+            <li><span class="file-name">admin/delete-member.php</span> - Delete member</li>
+        </ul>
+        <h4>Features:</h4>
+        <ul>
+            <li>Form fields: First Name, Last Name, Email, Phone, Address, City, Postal Code, Password</li>
+            <li>Show membership status (Active/Inactive/Suspended)</li>
+            <li>Same CRUD pattern as Books</li>
+        </ul>
+    </div>
+    
+    <div class="todo priority-medium">
+        <h3>6️⃣ Issue & Return Books <span class="time-estimate">1.5 hours</span></h3>
+        <p><strong>Priority: MEDIUM ⭐ (Optional but impressive!)</strong></p>
+        <p><strong>Purpose:</strong> Loan management system</p>
+        <h4>Files to Create:</h4>
+        <ul>
+            <li><span class="file-name">admin/issue-book.php</span> - Issue book to member</li>
+            <li><span class="file-name">admin/return-book.php</span> - Return book</li>
+            <li><span class="file-name">admin/loans.php</span> - View all active loans</li>
+        </ul>
+        <h4>Issue Book Features:</h4>
+        <ul>
+            <li>Select member (dropdown)</li>
+            <li>Select book (dropdown - only available books)</li>
+            <li>Set due date (default: today + 14 days)</li>
+            <li>Save to loans table</li>
+            <li>Decrease book available_quantity by 1</li>
+        </ul>
+        <h4>Return Book Features:</h4>
+        <ul>
+            <li>Show all active loans</li>
+            <li>Click "Return" button for a loan</li>
+            <li>Update loan status to "returned"</li>
+            <li>Calculate fine if overdue (e.g., $1 per day)</li>
+            <li>Increase book available_quantity by 1</li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h2>📁 File Structure</h2>
+        <pre style="background: #1f2937; color: #10b981; padding: 20px; border-radius: 8px; overflow-x: auto;">
+librerry/
+│
+├── index.php              ✅ Homepage (DONE)
+├── style.css              ✅ CSS (DONE)
+├── connect.php           ✅ Connection (DONE)
+│
+├── login.php             🔨 Login form
+├── session.php           🔨 Session checker
+├── logout.php            🔨 Logout
+│
+└── admin/                🔨 Admin folder
+    ├── dashboard.php     🔨 Main dashboard
+    │
+    ├── books.php         🔨 View books
+    ├── add-book.php      🔨 Add book
+    ├── edit-book.php     🔨 Edit book
+    ├── delete-book.php   🔨 Delete book
+    │
+    ├── categories.php    🔨 View categories
+    ├── add-category.php  🔨 Add category
+    ├── edit-category.php 🔨 Edit category
+    ├── delete-category.php 🔨 Delete
+    │
+    ├── members.php       🔨 View members
+    ├── add-member.php    🔨 Add member
+    ├── edit-member.php   🔨 Edit member
+    ├── delete-member.php 🔨 Delete
+    │
+    ├── loans.php         🔨 View loans (optional)
+    ├── issue-book.php    🔨 Issue book (optional)
+    └── return-book.php   🔨 Return book (optional)
+        </pre>
+    </div>
+    
+    <div class="section">
+        <h2>⏰ Timeline for Tomorrow</h2>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+            <thead>
+                <tr style="background: #2563eb; color: white;">
+                    <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Time</th>
+                    <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Task</th>
+                    <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Duration</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;"><strong>Morning</strong></td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Create Login System</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">45 min</td>
+                </tr>
+                <tr style="background: #f9fafb;">
+                    <td style="padding: 10px; border: 1px solid #ddd;"></td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Create Dashboard</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">30 min</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;"></td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Build Books CRUD</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">2-3 hours</td>
+                </tr>
+                <tr style="background: #f9fafb;">
+                    <td style="padding: 10px; border: 1px solid #ddd;"><strong>Afternoon</strong></td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Build Categories CRUD</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">1 hour</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;"></td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Build Members CRUD</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">1 hour</td>
+                </tr>
+                <tr style="background: #f9fafb;">
+                    <td style="padding: 10px; border: 1px solid #ddd;"><strong>Evening</strong></td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Issue/Return System (Optional)</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">1.5 hours</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd;"></td>
+                    <td style="padding: 10px; border: 1px solid #ddd;"><strong>Testing & Bug Fixes</strong></td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">1 hour</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="section">
+        <h2>💡 Pro Tips for Success</h2>
+        <ul>
+            <li><strong>Start with Login</strong> - You need this to access admin panel</li>
+            <li><strong>Test After Each File</strong> - Don't build everything then test. Test as you go!</li>
+            <li><strong>Copy & Paste Smart</strong> - Once Books CRUD works, copy it for Categories and Members</li>
+            <li><strong>Use Prepared Statements</strong> - Prevent SQL injection with mysqli_prepare()</li>
+            <li><strong>Add Success Messages</strong> - Show "Book added successfully!" after operations</li>
+            <li><strong>Comment Your Code</strong> - Teachers love comments explaining what code does</li>
+            <li><strong>Keep Forms Simple</strong> - Don't overcomplicate, basic HTML forms work fine</li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h2>🎯 Minimum for Good Grade</h2>
+        <p>If you're short on time, <strong>THESE 3 ARE ENOUGH</strong> for a complete CRUD project:</p>
+        <ol style="list-style: decimal; padding-left: 30px;">
+            <li><strong>Login System</strong> - Admin can login ✅</li>
+            <li><strong>Books CRUD</strong> - Add, view, edit, delete books ✅</li>
+            <li><strong>Dashboard</strong> - Shows statistics ✅</li>
+        </ol>
+        <p><strong>That's only ~8 files and proves you understand CRUD!</strong></p>
+        <p>Add Categories and Members CRUD if you have extra time.</p>
+    </div>
+    
+    <div class="section">
+        <h2>🔒 Security Checklist</h2>
+        <ul>
+            <li>Use <code>session_start()</code> at top of every page that needs login</li>
+            <li>Check if <code>$_SESSION['admin_id']</code> exists on admin pages</li>
+            <li>Use <code>mysqli_real_escape_string()</code> or prepared statements</li>
+            <li>Use <code>htmlspecialchars()</code> when displaying user input</li>
+            <li>Validate all form inputs before saving to database</li>
+        </ul>
+    </div>
+    
+    <div class="section">
+        <h2>✅ Final Testing Checklist</h2>
+        <ul>
+            <li>Can admin login successfully?</li>
+            <li>Wrong password shows error message?</li>
+            <li>Can add a new book?</li>
+            <li>Can edit existing book?</li>
+            <li>Can delete a book?</li>
+            <li>All books show in the table?</li>
+            <li>Same for categories and members?</li>
+            <li>Logout button works?</li>
+            <li>Can't access admin pages without login?</li>
+            <li>No PHP errors showing?</li>
+        </ul>
+    </div>
+    
+    <div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 30px; border-radius: 10px; text-align: center; margin-top: 40px;">
+        <h2 style="color: white; margin-top: 0;">🚀 You Got This!</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 0;">Follow this checklist step by step and you'll have an amazing project!</p>
+        <p style="font-size: 1rem; opacity: 0.9;">Tomorrow you'll finish everything. Sleep well! 😴💪</p>
+    </div>
+    
+    <div style="text-align: center; margin-top: 40px; padding: 20px; border-top: 2px solid #e5e7eb;">
+        <p><strong>Library Management System - Student CRUD Project</strong></p>
+        <p style="color: #6b7280;">Generated: November 2024 | Total Estimated Time: 6-8 hours</p>
+    </div>
+    
+    <button class="print-btn no-print" onclick="window.print()" style="margin-top: 20px;">🖨️ Print / Save as PDF</button>
+</body>
+</html>
